@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "service": "PAN Card Application",
+    "category": "Citizen Services",
+    "status": "Active"
+  },
+  {
+    "id": 2,
+    "service": "Land Mutation & Porcha",
+    "category": "Revenue Services",
+    "status": "Active"
+  },
+  {
+    "id": 3,
+    "service": "Passport Seva Assistance",
+    "category": "Travel & ID",
+    "status": "Active"
+  }
+]

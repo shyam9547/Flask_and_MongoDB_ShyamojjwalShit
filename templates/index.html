@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flask & MongoDB Atlas Form</title>
+    <style>
+        body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background-color: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        }
+        .card {
+        background: #ffffff;
+        padding: 2rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        width: 100%;
+        max-width: 420px;
+        }
+        h2 {
+        margin-top: 0;
+        color: #1f2937;
+        }
+        .error-banner {
+        background-color: #fee2e2;
+        border: 1px solid #ef4444;
+        color: #991b1b;
+        padding: 0.75rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+        }
+        label {
+        display: block;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
+        color: #374151;
+        }
+        input {
+        width: 100%;
+        padding: 0.6rem;
+        margin-bottom: 1rem;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 0.95rem;
+        }
+        button {
+        width: 100%;
+        padding: 0.7rem;
+        background-color: #2563eb;
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        }
+        button:hover {
+        background-color: #1d4ed8;
+        }
+        .api-link {
+        display: block;
+        margin-top: 1rem;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #4b5563;
+        }
+    </style>
+    </head>
+    <body>
+    <div class="card">
+        <h2>Student Registration</h2>
+
+        {% if error %}
+        <div class="error-banner">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" value="{{ form_data.name }}" placeholder="Enter full name" required />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" value="{{ form_data.email }}" placeholder="name@example.com" required />
+
+        <label for="course">Course / Track</label>
+        <input type="text" id="course" name="course" value="{{ form_data.course }}" placeholder="e.g., DevOps Engineering" required />
+
+        <button type="submit">Submit Data</button>
+        </form>
+
+        <a class="api-link" href="/api" target="_blank">View /api JSON Endpoint</a>
+    </div>
+    </body>
+</html>
